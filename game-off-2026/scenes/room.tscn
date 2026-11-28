@@ -15,6 +15,7 @@
 [ext_resource type="Shader" uid="uid://djb465hsx6mjh" path="res://shaders/polygon_outline.gdshader" id="9_3j2fx"]
 [ext_resource type="Script" uid="uid://cj0q4ogykxlvw" path="res://scripts/intersection_area.gd" id="10_vfrn5"]
 [ext_resource type="PackedScene" uid="uid://cgxb67qxv75m" path="res://scenes/dont_touch/polygon_info_ui.tscn" id="15_vfrn5"]
+[ext_resource type="AudioStream" uid="uid://dc3668le8ve8d" path="res://sounds/finish.wav" id="16_dynfe"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_277jj"]
 shader = ExtResource("3_jn645")
@@ -179,3 +180,7 @@ color = Color(0.84532875, 0.8453288, 0.84532857, 1)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=770890295]
 environment = SubResource("Environment_vfrn5")
+
+[node name="LevelFinishSound" type="AudioStreamPlayer2D" parent="." unique_id=281530440]
+stream = ExtResource("16_dynfe")
+volume_db = -6.0

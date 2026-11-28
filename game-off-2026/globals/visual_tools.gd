@@ -19,6 +19,8 @@ const TRANSITION_WAIT_TIME = 0.07
 const TRANSITION_OUT_SFX = preload("res://sounds/riser_reversed.wav")
 const TRANSITION_IN_SFX = preload("res://sounds/riser_regular.wav")
 
+const TRANSITION_SFX_DB = -13
+
 var transition_audio_player : AudioStreamPlayer
 
 func _ready() -> void:
@@ -67,6 +69,7 @@ func _ready() -> void:
 	
 	transition_audio_player = AudioStreamPlayer.new()
 	transition_audio_player.bus = "sfx"
+	transition_audio_player.volume_db = TRANSITION_SFX_DB
 	get_node("/root").add_child.call_deferred(transition_audio_player)
 	
 func _physics_process(delta: float) -> void:

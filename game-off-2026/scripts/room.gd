@@ -102,6 +102,7 @@ func _reset_room() -> void:
 	get_tree().reload_current_scene()
 
 func go_to_next_room() -> void:
+	$LevelFinishSound.play()
 	VisualTools.start_out_transition(false, _go_to_next_room)
 
 func _go_to_next_room() -> void:

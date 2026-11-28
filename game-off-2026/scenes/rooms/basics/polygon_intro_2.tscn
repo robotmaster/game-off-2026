@@ -85,7 +85,7 @@ label_settings = SubResource("LabelSettings_apwu6")
 position = Vector2(-50, -36)
 texture = ExtResource("2_fo31u")
 vframes = 10
-frame = 4
+frame = 2
 
 [node name="Label2" type="Label" parent="StuckTrigger/Hint" index="3" unique_id=1395074684]
 offset_left = -32.0
