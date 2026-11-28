@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://bqk4uhfl2jbmg"
 PolygonTools="*uid://dp4m3akdjd0uf"
 LevelManager="*uid://bq00y2qtara5r"
 VisualTools="*uid://d16latviag3lq"
+UiSound="*uid://dhvf5y8cdqyod"
 
 [debug]
 

@@ -33,11 +33,13 @@ func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("toggle_play") and not VisualTools.transitioning:
 		if is_editing or (not $Player.is_locked and len(allowed_polygon_transforms) > 0):
+			UiSound.play()
 			toggle_editing()
 	
 	%PolygonMoveAreas.update_polygon_lights()
 	
 	if Input.is_action_just_pressed("switch_edit") and is_editing and not VisualTools.transitioning:
+		UiSound.play()
 		transform_editing_index += 1
 		editing_changed.emit()
 	
@@ -45,6 +47,7 @@ func _physics_process(_delta: float) -> void:
 		transform_editing_index = 0
 	
 	if Input.is_action_just_pressed("reset") and not VisualTools.transitioning:
+		UiSound.play()
 		reset_room()
 	
 	%IntersectionArea.do_polygon_collisions()

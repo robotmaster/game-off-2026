@@ -19,7 +19,7 @@ const TRANSITION_WAIT_TIME = 0.07
 const TRANSITION_OUT_SFX = preload("res://sounds/riser_reversed.wav")
 const TRANSITION_IN_SFX = preload("res://sounds/riser_regular.wav")
 
-const TRANSITION_SFX_DB = -13
+const TRANSITION_SFX_DB = -16
 
 var transition_audio_player : AudioStreamPlayer
 
