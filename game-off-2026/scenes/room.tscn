@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cj0q4ogykxlvw" path="res://scripts/intersection_area.gd" id="10_vfrn5"]
 [ext_resource type="PackedScene" uid="uid://cgxb67qxv75m" path="res://scenes/dont_touch/polygon_info_ui.tscn" id="15_vfrn5"]
 [ext_resource type="AudioStream" uid="uid://dc3668le8ve8d" path="res://sounds/finish.wav" id="16_dynfe"]
+[ext_resource type="AudioStream" uid="uid://60udgaqv48nf" path="res://sounds/new_polygon_make.wav" id="16_vfrn5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_277jj"]
 shader = ExtResource("3_jn645")
@@ -134,6 +135,11 @@ script = ExtResource("10_vfrn5")
 Room = NodePath("../../..")
 
 [node name="CollisionsAndVisuals" type="StaticBody2D" parent="MainPolygons/PolygonDisplays/IntersectionArea" unique_id=1418591758]
+
+[node name="NewPolygonMake" type="AudioStreamPlayer" parent="MainPolygons/PolygonDisplays/IntersectionArea" unique_id=961128591]
+stream = ExtResource("16_vfrn5")
+volume_db = -28.0
+bus = &"polygon_sfx"
 
 [node name="CurrentPolygonOutline" type="Node2D" parent="MainPolygons/PolygonDisplays" unique_id=1542420041 node_paths=PackedStringArray("Room")]
 unique_name_in_owner = true

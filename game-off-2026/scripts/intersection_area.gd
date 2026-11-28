@@ -13,6 +13,8 @@ const PLAYING_LIGHT_ENERGY = 0.8
 
 #const INTERSECTION_AREA = preload("res://scenes/polygon_intersection_area.tscn")
 
+var intersections_last_time := 10000
+
 func _ready() -> void:
 	$CollisionsAndVisuals.global_transform = Transform2D()
 
@@ -27,7 +29,10 @@ func do_polygon_collisions() -> void:
 		VisualTools.add_polygon_light(overlap, EDITING_LIGHT_ENERGY, LIGHT_FADE_MULT)
 	else:
 		VisualTools.add_polygon_light(overlap, PLAYING_LIGHT_ENERGY, LIGHT_FADE_MULT)
-		
+	
+	if len(overlap) > intersections_last_time:
+		$NewPolygonMake.play()
+	intersections_last_time = len(overlap)
 	
 	for polygon_shape in overlap:
 		
