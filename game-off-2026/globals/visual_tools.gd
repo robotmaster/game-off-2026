@@ -16,6 +16,11 @@ var to_run_on_transition : Callable
 
 const TRANSITION_WAIT_TIME = 0.07
 
+const TRANSITION_OUT_SFX = preload("res://sounds/riser_reversed.wav")
+const TRANSITION_IN_SFX = preload("res://sounds/riser_regular.wav")
+
+var transition_audio_player : AudioStreamPlayer
+
 func _ready() -> void:
 	process_physics_priority = -1000
 	process_priority = 1000
@@ -59,6 +64,10 @@ func _ready() -> void:
 	
 	new_canvas_layer.add_child(transition_effect)
 	get_node("/root").add_child.call_deferred(new_canvas_layer)
+	
+	transition_audio_player = AudioStreamPlayer.new()
+	transition_audio_player.bus = "sfx"
+	get_node("/root").add_child.call_deferred(transition_audio_player)
 	
 func _physics_process(delta: float) -> void:
 	polygons_to_draw = []
@@ -124,6 +133,10 @@ func _handle_transitioning(delta: float) -> void:
 		transition_effect.material.set_shader_parameter("time", 0)
 
 func start_out_transition(start_in_transition: bool, to_run: Callable = Callable()) -> void:
+	transition_audio_player.stop()
+	transition_audio_player.stream = TRANSITION_OUT_SFX
+	transition_audio_player.play()
+	
 	if transitioning:
 		return
 	transitioning_out = true
@@ -134,6 +147,9 @@ func start_out_transition(start_in_transition: bool, to_run: Callable = Callable
 	to_run_on_transition = to_run
 
 func start_in_transition() -> void:
+	transition_audio_player.stop()
+	transition_audio_player.stream = TRANSITION_IN_SFX
+	transition_audio_player.play()
 	if transitioning:
 		return
 	transitioning_out = false

@@ -32,6 +32,27 @@ var last_on_floor_spot := Vector2()
 
 var saved_jumps : Array[Dictionary]
 
+var walk_sound_pitch_change_lerp_timer := 0.0
+var walk_sound_change_lerp_start := 1.0
+var walk_sound_change_lerp_end := 1.0
+
+const WALK_SOUND_PITCH_MAX = 1.15
+const WALK_SOUND_PITCH_MIN = 0.85
+const WALK_SOUND_PITCH_TIME = 0.3
+
+const JUMP_SOUND_PITCH_MAX = 1.7
+const JUMP_SOUND_PITCH_MIN = 1.2
+
+const LAND_SOUND_PITCH_MAX = 1.0
+const LAND_SOUND_PITCH_MIN = 0.7
+
+@export var land_sound_db_curve : Curve
+@export var ceiling_hit_db_curve : Curve
+
+var last_velocity : Vector2
+var last_on_floor := true
+var last_on_ceiling := true
+
 func _revert_jump() -> void:
 	var saved_info : Dictionary = saved_jumps.pop_back()
 	%JumpBoostingTimer.stop()
@@ -50,6 +71,7 @@ func _revert_jump() -> void:
 	Room.color_3_parent.global_scale = saved_info["blue_info"]["scale"]
 
 func _physics_process(delta: float) -> void:
+	_handle_change_walk_sound_pitch(delta)
 	$PointLight2D.visible = true
 	if Room.is_editing:
 		$PointLight2D.energy = EDITING_LIGHT_ENERGY
@@ -57,6 +79,7 @@ func _physics_process(delta: float) -> void:
 		$PointLight2D.energy = PLAYING_LIGHT_ENERGY
 	
 	if VisualTools.transitioning:
+		$WalkSound.stream_paused = true
 		velocity = Vector2(0, 0)
 		return
 	
@@ -68,9 +91,11 @@ func _physics_process(delta: float) -> void:
 	if not Room or Room.is_editing:
 		is_locked = true
 		velocity = Vector2()
+		$WalkSound.stream_paused = true
 		return
 	
 	if test_move(global_transform, Vector2.ZERO):
+		$WalkSound.stream_paused = true
 		return
 	
 	_handle_win()
@@ -79,6 +104,26 @@ func _physics_process(delta: float) -> void:
 		_holding_jump_after_jump = false
 		%JumpBoostingTimer.stop()
 	
+	if is_on_floor() and not last_on_floor:
+		$HitWallSound.pitch_scale = randf_range(LAND_SOUND_PITCH_MIN, LAND_SOUND_PITCH_MAX)
+		$HitWallSound.play()
+		$HitWallSound.volume_db = land_sound_db_curve.sample(last_velocity.y)
+	
+	
+	if is_on_ceiling() and not is_on_floor() and not last_on_ceiling:
+		$HitWallSound.pitch_scale = randf_range(LAND_SOUND_PITCH_MIN, LAND_SOUND_PITCH_MAX)
+		$HitWallSound.play()
+		$HitWallSound.volume_db = ceiling_hit_db_curve.sample(-last_velocity.y)
+		
+	if is_on_floor():
+		last_on_floor = true
+	else:
+		last_on_floor = false
+	if is_on_ceiling():
+		last_on_ceiling = true
+	else:
+		last_on_ceiling = false
+	last_velocity = velocity
 	
 	if is_on_floor():
 		last_on_floor_spot = global_position
@@ -98,6 +143,10 @@ func _physics_process(delta: float) -> void:
 		%JumpBufferTimer.start()
 	
 	if not is_locked and not %JumpBufferTimer.is_stopped() and not %CoyoteTimer.is_stopped():
+		$JumpSound.pitch_scale = randf_range(JUMP_SOUND_PITCH_MIN, JUMP_SOUND_PITCH_MAX)
+		$JumpSound.play()
+		$HitWallSound.stop()
+		
 		saved_jumps.append({
 			"player_pos": last_on_floor_spot,
 			"red_info": {
@@ -134,9 +183,17 @@ func _physics_process(delta: float) -> void:
 	velocity.y = 0
 	move_and_slide()
 	velocity.y = saved.y
+	saved = velocity
 	velocity.x = 0
 	move_and_slide()
 	velocity.x = saved.x
+	
+	if is_on_floor() and abs(velocity.x) > 0:
+		$WalkSound.stream_paused = false
+		if not $WalkSound.playing:
+			$WalkSound.play()
+	else:
+		$WalkSound.stream_paused = true
 	
 	if is_locked:
 		locked_flash_timer += delta
@@ -166,6 +223,15 @@ func _handle_horizontal_movement(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
+func _handle_change_walk_sound_pitch(delta: float) -> void:
+	walk_sound_pitch_change_lerp_timer -= delta
+	if walk_sound_pitch_change_lerp_timer < 0:
+		walk_sound_pitch_change_lerp_timer += WALK_SOUND_PITCH_TIME
+		walk_sound_change_lerp_start = walk_sound_change_lerp_end
+		walk_sound_change_lerp_end = randf_range(WALK_SOUND_PITCH_MIN, WALK_SOUND_PITCH_MAX)
+		
+	$WalkSound.pitch_scale = walk_sound_change_lerp_start + (walk_sound_change_lerp_end - walk_sound_change_lerp_start) * (WALK_SOUND_PITCH_TIME - walk_sound_pitch_change_lerp_timer)
+	
 func _handle_win() -> void:
 	if Exit.overlaps_body(self):
 		if is_on_floor():

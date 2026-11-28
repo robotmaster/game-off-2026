@@ -1,3 +1,8 @@
 Fonts:
 Ari-W9500 by Catterio Sylt https://www.dafont.com/bitmap.php?page=2
 Gontserrat by Gabriel Classon https://www.dafont.com/theme.php?cat=501&page=2
+
+Sounds:
+Walk Sound Efect by u_3x9ga8wevj: https://pixabay.com/sound-effects/search/walk/
+Dreamy Cinematic Riser by Black_Kumizhi: https://pixabay.com/sound-effects/search/riser/
+Energy Hum by freesound_community: https://pixabay.com/sound-effects/search/hum/
