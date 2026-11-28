@@ -32,10 +32,11 @@ func do_polygon_collisions() -> void:
 	
 	if len(overlap) > intersections_last_time:
 		$NewPolygonMake.play()
+	
 	intersections_last_time = len(overlap)
 	
 	for polygon_shape in overlap:
-		
+		VisualTools.polygons_with_sound.append(polygon_shape)
 		var new_intersection_area := Polygon2D.new()
 		new_intersection_area.polygon = polygon_shape
 		new_intersection_area.color = Color(INTERSECTION_POLYGON_COLOR, INTERSECTION_POLYGON_COLOR, INTERSECTION_POLYGON_COLOR, 1)

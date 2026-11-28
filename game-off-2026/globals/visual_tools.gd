@@ -21,7 +21,15 @@ const TRANSITION_IN_SFX = preload("res://sounds/riser_regular.wav")
 
 const TRANSITION_SFX_DB = -16
 
+var polygons_with_sound : Array
+
 var transition_audio_player : AudioStreamPlayer
+
+
+var player_sound_pos : Vector2
+var player_intersection_audio_stream_player : AudioStreamPlayer
+
+var player_sound_base_db := 0
 
 func _ready() -> void:
 	process_physics_priority = -1000
@@ -74,6 +82,7 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	polygons_to_draw = []
+	polygons_with_sound = []
 
 func add_polygon_light(polygon: Array[PackedVector2Array], light_energy: float, light_fade_mult: float) -> void:
 	polygons_to_draw.append(
@@ -113,6 +122,8 @@ func _process(delta: float) -> void:
 	
 	
 	color_rect.material.set_shader_parameter("polygon_edges", texture)
+	
+	_update_player_sound()
 
 func _handle_transitioning(delta: float) -> void:
 	transition_timer += delta
@@ -134,7 +145,11 @@ func _handle_transitioning(delta: float) -> void:
 		transition_effect.material.set_shader_parameter("time", converted_time)
 	else:
 		transition_effect.material.set_shader_parameter("time", 0)
-
+	
+	if transitioning:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), true)
+	else:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), false)
 func start_out_transition(start_in_transition: bool, to_run: Callable = Callable()) -> void:
 	transition_audio_player.stop()
 	transition_audio_player.stream = TRANSITION_OUT_SFX
@@ -159,3 +174,27 @@ func start_in_transition() -> void:
 	transitioning = true
 	transition_timer = 0
 	automatically_start_in_transition = false
+
+
+
+
+func _update_player_sound() -> void:
+	var lowest_distance := 999999999999999.9
+	
+	for polygon : PackedVector2Array in polygons_with_sound:
+		if Geometry2D.is_point_in_polygon(player_sound_pos, polygon):
+			lowest_distance = 0
+			break
+		for index in range(len(polygon)):
+			var point_1 := polygon[index]
+			var point_2 := polygon[(index + 1) % len(polygon)]
+			var point_on_line := Geometry2D.get_closest_point_to_segment(player_sound_pos, point_1, point_2)
+			
+			var distance := point_on_line.distance_to(player_sound_pos)
+			if distance < lowest_distance:
+				lowest_distance = distance
+	
+	var db := player_sound_base_db - lowest_distance / 6.5
+	
+	if is_instance_valid(player_intersection_audio_stream_player):
+		player_intersection_audio_stream_player.volume_db = db

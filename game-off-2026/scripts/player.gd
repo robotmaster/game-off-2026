@@ -71,6 +71,13 @@ func _revert_jump() -> void:
 	Room.color_3_parent.global_scale = saved_info["blue_info"]["scale"]
 
 func _physics_process(delta: float) -> void:
+	VisualTools.player_sound_pos = global_position
+	VisualTools.player_intersection_audio_stream_player = $IntersectionAudio
+	
+	if Room.is_editing:
+		VisualTools.player_sound_base_db = -32
+	else:
+		VisualTools.player_sound_base_db = -14
 	_handle_change_walk_sound_pitch(delta)
 	$PointLight2D.visible = true
 	if Room.is_editing:
@@ -216,7 +223,7 @@ func _physics_process(delta: float) -> void:
 		#VisualTools.add_polygon_light(light_poly, EDITING_LIGHT_ENERGY, LIGHT_SPREAD)
 	#else:
 		#VisualTools.add_polygon_light(light_poly, PLAYING_LIGHT_ENERGY, LIGHT_SPREAD)
-
+	
 func _handle_horizontal_movement(delta: float) -> void:
 	var direction := Input.get_axis("left", "right")
 	if direction:

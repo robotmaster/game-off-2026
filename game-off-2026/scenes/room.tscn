@@ -139,7 +139,7 @@ Room = NodePath("../../..")
 [node name="NewPolygonMake" type="AudioStreamPlayer" parent="MainPolygons/PolygonDisplays/IntersectionArea" unique_id=961128591]
 stream = ExtResource("16_vfrn5")
 volume_db = -28.0
-bus = &"polygon_sfx"
+bus = &"polygon_sfx_internal"
 
 [node name="CurrentPolygonOutline" type="Node2D" parent="MainPolygons/PolygonDisplays" unique_id=1542420041 node_paths=PackedStringArray("Room")]
 unique_name_in_owner = true

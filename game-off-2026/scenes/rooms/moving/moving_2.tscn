@@ -33,6 +33,9 @@ position = Vector2(0, -48)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(192, 0, 192, 32, -240, 224, -240, 192)
 
+[node name="NewPolygonMake" parent="MainPolygons/PolygonDisplays/IntersectionArea" parent_id_path=PackedInt32Array(529638720) index="1" unique_id=961128591]
+volume_db = -22.0
+
 [node name="Exit" parent="." index="6" unique_id=1218272071]
 position = Vector2(224, -80)
 

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dy5pxrjtrjbr6" path="res://sprites/players.png" id="2_ddb26"]
 [ext_resource type="AudioStream" uid="uid://bfepx42yadyrc" path="res://sounds/walk_sound.wav" id="3_ddb26"]
 [ext_resource type="AudioStream" uid="uid://6r3hedfsshi" path="res://sounds/jump_and_land_sound.wav" id="4_g1xe4"]
+[ext_resource type="AudioStream" uid="uid://c5kaqbtvrkc8d" path="res://sounds/intersection_sound.wav" id="5_j3qt4"]
 
 [sub_resource type="Curve" id="Curve_g1xe4"]
 _limits = [-60.0, 0.0, 0.0, 1000.0]
@@ -80,3 +81,9 @@ pitch_scale = 1.4
 stream = ExtResource("4_g1xe4")
 volume_db = -34.0
 pitch_scale = 1.4
+
+[node name="IntersectionAudio" type="AudioStreamPlayer" parent="." unique_id=1803621214]
+stream = ExtResource("5_j3qt4")
+volume_db = -80.0
+autoplay = true
+bus = &"polygon_sfx_internal"
