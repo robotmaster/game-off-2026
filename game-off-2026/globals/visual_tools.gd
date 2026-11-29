@@ -194,7 +194,7 @@ func _update_player_sound() -> void:
 			if distance < lowest_distance:
 				lowest_distance = distance
 	
-	var db := player_sound_base_db - lowest_distance / 6.5
+	var db := player_sound_base_db - lowest_distance / 4.5
 	
 	if is_instance_valid(player_intersection_audio_stream_player):
 		player_intersection_audio_stream_player.volume_db = db

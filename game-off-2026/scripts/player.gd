@@ -75,9 +75,9 @@ func _physics_process(delta: float) -> void:
 	VisualTools.player_intersection_audio_stream_player = $IntersectionAudio
 	
 	if Room.is_editing:
-		VisualTools.player_sound_base_db = -32
+		VisualTools.player_sound_base_db = -33
 	else:
-		VisualTools.player_sound_base_db = -14
+		VisualTools.player_sound_base_db = -18
 	_handle_change_walk_sound_pitch(delta)
 	$PointLight2D.visible = true
 	if Room.is_editing:

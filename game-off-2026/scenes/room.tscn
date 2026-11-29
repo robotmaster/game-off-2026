@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://qsfnwordlsme" path="res://scripts/current_polygon_outline.gd" id="6_7dqbv"]
 [ext_resource type="Script" uid="uid://bnsxvblbr143l" path="res://scripts/polygon_canvas.gd" id="8_dynfe"]
 [ext_resource type="Shader" uid="uid://djb465hsx6mjh" path="res://shaders/polygon_outline.gdshader" id="9_3j2fx"]
+[ext_resource type="AudioStream" uid="uid://drgyjdhlofdph" path="res://sounds/move_polygon.wav" id="10_katsu"]
 [ext_resource type="Script" uid="uid://cj0q4ogykxlvw" path="res://scripts/intersection_area.gd" id="10_vfrn5"]
 [ext_resource type="PackedScene" uid="uid://cgxb67qxv75m" path="res://scenes/dont_touch/polygon_info_ui.tscn" id="15_vfrn5"]
 [ext_resource type="AudioStream" uid="uid://dc3668le8ve8d" path="res://sounds/finish.wav" id="16_dynfe"]
@@ -127,6 +128,11 @@ script = ExtResource("5_qvc4m")
 Room = NodePath("../../..")
 color = Color(0, 0, 1, 1)
 
+[node name="MovePolygonSound" type="AudioStreamPlayer" parent="MainPolygons/PolygonCanvas" unique_id=1961303700]
+stream = ExtResource("10_katsu")
+volume_db = -24.0
+autoplay = true
+
 [node name="PolygonDisplays" type="Node2D" parent="MainPolygons" unique_id=798672328]
 
 [node name="IntersectionArea" type="Node2D" parent="MainPolygons/PolygonDisplays" unique_id=529638720 node_paths=PackedStringArray("Room")]
@@ -138,7 +144,7 @@ Room = NodePath("../../..")
 
 [node name="NewPolygonMake" type="AudioStreamPlayer" parent="MainPolygons/PolygonDisplays/IntersectionArea" unique_id=961128591]
 stream = ExtResource("16_vfrn5")
-volume_db = -28.0
+volume_db = -32.0
 bus = &"polygon_sfx_internal"
 
 [node name="CurrentPolygonOutline" type="Node2D" parent="MainPolygons/PolygonDisplays" unique_id=1542420041 node_paths=PackedStringArray("Room")]
