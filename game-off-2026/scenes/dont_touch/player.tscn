@@ -28,11 +28,11 @@ gradient = SubResource("Gradient_3g588")
 particle_flag_disable_z = true
 inherit_velocity_ratio = 0.2
 direction = Vector3(0, -1, 0)
-spread = 60.0
-flatness = 0.2
+spread = 80.0
+flatness = 0.3
 initial_velocity_min = 10.0
 initial_velocity_max = 20.0
-gravity = Vector3(0, 200, 0)
+gravity = Vector3(0, 150, 0)
 color_ramp = SubResource("GradientTexture1D_05k5q")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
@@ -56,10 +56,9 @@ ceiling_hit_db_curve = SubResource("Curve_5etqu")
 [node name="JumpParticles" type="GPUParticles2D" parent="." unique_id=59153626]
 position = Vector2(0, 8.96)
 emitting = false
-amount = 1
+amount = 100000
 texture = ExtResource("6_3g588")
 lifetime = 0.6
-one_shot = true
 process_material = SubResource("ParticleProcessMaterial_3g588")
 
 [node name="Players" type="Sprite2D" parent="." unique_id=1398544852]
