@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://bfepx42yadyrc" path="res://sounds/walk_sound.wav" id="3_ddb26"]
 [ext_resource type="AudioStream" uid="uid://6r3hedfsshi" path="res://sounds/jump_and_land_sound.wav" id="4_g1xe4"]
 [ext_resource type="AudioStream" uid="uid://c5kaqbtvrkc8d" path="res://sounds/intersection_sound.wav" id="5_j3qt4"]
+[ext_resource type="Texture2D" uid="uid://bb23rkv81tl0k" path="res://sprites/jump_particle.png" id="6_3g588"]
 
 [sub_resource type="Curve" id="Curve_g1xe4"]
 _limits = [-60.0, 0.0, 0.0, 1000.0]
@@ -15,6 +16,24 @@ point_count = 4
 _limits = [-40.0, 0.0, 0.0, 500.0]
 _data = [Vector2(0, -40), 0.0, 0.12115062, 0, 0, Vector2(500, -14.356165), 0.0, 0.0, 0, 0]
 point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_3g588"]
+offsets = PackedFloat32Array(0.5409836, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_05k5q"]
+gradient = SubResource("Gradient_3g588")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3g588"]
+particle_flag_disable_z = true
+inherit_velocity_ratio = 0.2
+direction = Vector3(0, -1, 0)
+spread = 60.0
+flatness = 0.2
+initial_velocity_min = 10.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 200, 0)
+color_ramp = SubResource("GradientTexture1D_05k5q")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 
@@ -33,6 +52,15 @@ script = ExtResource("1_nsqvj")
 locked_flash_color = Color(0.72, 0.2736, 0.2736, 1)
 land_sound_db_curve = SubResource("Curve_g1xe4")
 ceiling_hit_db_curve = SubResource("Curve_5etqu")
+
+[node name="JumpParticles" type="GPUParticles2D" parent="." unique_id=59153626]
+position = Vector2(0, 8.96)
+emitting = false
+amount = 1
+texture = ExtResource("6_3g588")
+lifetime = 0.6
+one_shot = true
+process_material = SubResource("ParticleProcessMaterial_3g588")
 
 [node name="Players" type="Sprite2D" parent="." unique_id=1398544852]
 texture = ExtResource("2_ddb26")

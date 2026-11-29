@@ -151,6 +151,8 @@ func _physics_process(delta: float) -> void:
 		%JumpBufferTimer.start()
 	
 	if not is_locked and not %JumpBufferTimer.is_stopped() and not %CoyoteTimer.is_stopped():
+		#for i in range(24):
+			#$JumpParticles.emit_particle(Transform2D.IDENTITY, Vector2.ZERO, Color.WHITE, Color.WHITE, 0)
 		$JumpSound.pitch_scale = randf_range(JUMP_SOUND_PITCH_MIN, JUMP_SOUND_PITCH_MAX)
 		$JumpSound.play()
 		$HitWallSound.stop()
@@ -179,6 +181,10 @@ func _physics_process(delta: float) -> void:
 		%JumpBufferTimer.stop()
 		%JumpBoostingTimer.start()
 		_holding_jump_after_jump = true
+	
+	#else:
+		#$JumpParticles.emitting = false
+	
 	if not is_locked and not %JumpBoostingTimer.is_stopped():
 		%CoyoteTimer.stop()
 		velocity.y = JUMP_VELOCITY
