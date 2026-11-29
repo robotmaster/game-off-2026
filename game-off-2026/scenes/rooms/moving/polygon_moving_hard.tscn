@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8ioekin6ogii" path="res://scenes/room.tscn" id="1_cx56u"]
 [ext_resource type="PackedScene" uid="uid://bb5wm8lt3m5hk" path="res://scenes/special_scenes/polygon_move_area.tscn" id="2_yiuyg"]
+[ext_resource type="AudioStream" uid="uid://drgyjdhlofdph" path="res://sounds/move_polygon.wav" id="3_hktel"]
 
 [node name="Room" unique_id=1685634979 instance=ExtResource("1_cx56u")]
 
@@ -64,6 +65,11 @@ position = Vector2(114.960785, 40.63804)
 scale = Vector2(0.9019608, 0.8773006)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(-253.84782, 65.38461, -216.15216, -34.92308, 82.08695, -31.5035, 121.99999, 75.64336)
+
+[node name="MovePolygonSound" type="AudioStreamPlayer" parent="MainPolygons/PolygonCanvas" parent_id_path=PackedInt32Array(1378756590) index="3" unique_id=952844286]
+stream = ExtResource("3_hktel")
+volume_db = -30.0
+autoplay = true
 
 [node name="Exit" parent="." index="6" unique_id=1218272071]
 position = Vector2(-272, -80)
