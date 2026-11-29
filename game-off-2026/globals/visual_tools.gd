@@ -48,6 +48,7 @@ func _ready() -> void:
 	color_rect.size = viewport_size
 	color_rect.material = polygon_light_shader_material
 	color_rect.z_index = 1000
+	color_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	var back_buffer_copy := BackBufferCopy.new()
 	back_buffer_copy.z_index = 1000
@@ -63,6 +64,7 @@ func _ready() -> void:
 	transition_effect.size = viewport_size
 	transition_effect.material = transition_shader
 	transition_effect.z_index = 2000
+	transition_effect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	#var transition_back_buffer_copy := BackBufferCopy.new()
 	#transition_back_buffer_copy.z_index = 2000

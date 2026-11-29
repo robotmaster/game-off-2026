@@ -108,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	
 	_handle_win()
 	
-	if not Input.is_action_pressed("up") or is_on_ceiling():
+	if not Input.is_action_pressed("jump") or is_on_ceiling():
 		_holding_jump_after_jump = false
 		%JumpBoostingTimer.stop()
 	
@@ -147,11 +147,11 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor():
 		%CoyoteTimer.start()
-	if Input.is_action_just_pressed("up"):
+	if Input.is_action_just_pressed("jump"):
 		%JumpBufferTimer.start()
 	
 	if not is_locked and not %JumpBufferTimer.is_stopped() and not %CoyoteTimer.is_stopped():
-		for i in range(12):
+		for i in range(8):
 			$JumpParticles.emit_particle(Transform2D.IDENTITY, Vector2.ZERO, Color.WHITE, Color.WHITE, 0)
 		$JumpSound.pitch_scale = randf_range(JUMP_SOUND_PITCH_MIN, JUMP_SOUND_PITCH_MAX)
 		$JumpSound.play()

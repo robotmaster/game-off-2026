@@ -18,7 +18,7 @@ _data = [Vector2(0, -40), 0.0, 0.12115062, 0, 0, Vector2(500, -14.356165), 0.0, 
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_3g588"]
-offsets = PackedFloat32Array(0.5409836, 1)
+offsets = PackedFloat32Array(0.31557378, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_05k5q"]
@@ -58,7 +58,7 @@ position = Vector2(0, 8.96)
 emitting = false
 amount = 100000
 texture = ExtResource("6_3g588")
-lifetime = 0.6
+lifetime = 0.8
 process_material = SubResource("ParticleProcessMaterial_3g588")
 
 [node name="Players" type="Sprite2D" parent="." unique_id=1398544852]
