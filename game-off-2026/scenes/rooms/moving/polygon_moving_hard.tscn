@@ -68,7 +68,7 @@ polygon = PackedVector2Array(-253.84782, 65.38461, -216.15216, -34.92308, 82.086
 
 [node name="MovePolygonSound" type="AudioStreamPlayer" parent="MainPolygons/PolygonCanvas" parent_id_path=PackedInt32Array(1378756590) index="3" unique_id=952844286]
 stream = ExtResource("3_hktel")
-volume_db = -30.0
+volume_db = -24.0
 autoplay = true
 
 [node name="Exit" parent="." index="6" unique_id=1218272071]
