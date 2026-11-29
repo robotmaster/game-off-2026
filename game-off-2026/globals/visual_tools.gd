@@ -152,7 +152,7 @@ func _handle_transitioning(delta: float) -> void:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), true)
 	else:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), false)
-func start_out_transition(start_in_transition: bool, to_run: Callable = Callable()) -> void:
+func start_out_transition(start_transition: bool, to_run: Callable = Callable()) -> void:
 	transition_audio_player.stop()
 	transition_audio_player.stream = TRANSITION_OUT_SFX
 	transition_audio_player.play()
@@ -163,7 +163,7 @@ func start_out_transition(start_in_transition: bool, to_run: Callable = Callable
 	transitioning = true
 	transition_timer = 0
 	
-	automatically_start_in_transition = start_in_transition
+	automatically_start_in_transition = start_transition
 	to_run_on_transition = to_run
 
 func start_in_transition() -> void:

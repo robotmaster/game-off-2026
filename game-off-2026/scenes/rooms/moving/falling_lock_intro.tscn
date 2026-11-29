@@ -10,7 +10,7 @@ tile_map_data = PackedByteArray("AADs/woAAAABAAEAAAABAAsAAAABAAIAAAACAAsAAAABAAI
 
 [node name="PolygonMoveArea" parent="SpecialElements/PolygonMoveAreas" parent_id_path=PackedInt32Array(907422819) index="0" unique_id=267847888 instance=ExtResource("2_mw656")]
 position = Vector2(160, 32)
-polygon = PackedVector2Array(-64, -128, -64, -48, 16, -48, 16, -128)
+polygon = PackedVector2Array(-64, -128, -64, -48, 32, -48, 32, -128)
 red_translate_allowed = true
 
 [node name="Polygon2D" type="Polygon2D" parent="MainPolygons/PolygonCanvas/Red" parent_id_path=PackedInt32Array(349891011) index="0" unique_id=1864372462]

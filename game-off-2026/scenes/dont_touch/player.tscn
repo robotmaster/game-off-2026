@@ -54,6 +54,7 @@ land_sound_db_curve = SubResource("Curve_g1xe4")
 ceiling_hit_db_curve = SubResource("Curve_5etqu")
 
 [node name="JumpParticles" type="GPUParticles2D" parent="." unique_id=59153626]
+visible = false
 position = Vector2(0, 8.96)
 emitting = false
 amount = 100000

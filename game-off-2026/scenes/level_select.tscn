@@ -61,10 +61,10 @@ script = SubResource("GDScript_3shnc")
 ModelNode = NodePath("../../ModelMargin")
 
 [node name="ModelMargin" type="MarginContainer" parent="." unique_id=726793652]
-offset_left = 27.0
-offset_top = -291.0
-offset_right = 91.0
-offset_bottom = -227.0
+offset_left = 117.0
+offset_top = -268.0
+offset_right = 181.0
+offset_bottom = -204.0
 theme_override_constants/margin_left = 7
 theme_override_constants/margin_top = 7
 theme_override_constants/margin_right = 7
