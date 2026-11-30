@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="game_off_2026"
-run/main_scene="uid://doxjcwpx8p0ia"
+run/main_scene="uid://bkym7do380g70"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

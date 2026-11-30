@@ -84,7 +84,7 @@ offset_left = -320.0
 offset_top = -180.0
 offset_right = 320.0
 offset_bottom = 180.0
-color = Color(0, 0, 0, 0.59607846)
+color = Color(0, 0, 0, 0.91764706)
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=324927076]
 offset_left = -139.0

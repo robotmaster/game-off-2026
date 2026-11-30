@@ -31,6 +31,12 @@ func _ready() -> void:
 		
 		new_node.level_number = index
 		add_child(new_node)
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed(\"pause\"):
+		UiSound.play(
+		)
+		get_tree().change_scene_to_file(\"res://scenes/menu.tscn\")
 "
 
 [node name="LevelSelect" type="Node2D" unique_id=239560053]
