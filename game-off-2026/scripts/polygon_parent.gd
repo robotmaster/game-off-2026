@@ -16,6 +16,8 @@ func move_polygon(delta: float) -> int:
 	_center_polygon_on_centroid()
 	if self != Room.get_current_polygon_editing():
 		return 0
+	if Room.paused:
+		return 0
 	if VisualTools.transitioning:
 		return 0
 	if Room.allowed_polygon_transforms[Room.transform_editing_index]["transform"] == Room.PolygonTransforms.Translate:

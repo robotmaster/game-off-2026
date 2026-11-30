@@ -83,6 +83,7 @@ func _ready() -> void:
 	get_node("/root").add_child.call_deferred(transition_audio_player)
 	
 func _physics_process(delta: float) -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), false)
 	polygons_to_draw = []
 	polygons_with_sound = []
 
@@ -150,8 +151,6 @@ func _handle_transitioning(delta: float) -> void:
 	
 	if transitioning:
 		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), true)
-	else:
-		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), false)
 func start_out_transition(start_transition: bool, to_run: Callable = Callable()) -> void:
 	transition_audio_player.stop()
 	transition_audio_player.stream = TRANSITION_OUT_SFX

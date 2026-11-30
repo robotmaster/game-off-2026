@@ -18,6 +18,10 @@
 [ext_resource type="PackedScene" uid="uid://cgxb67qxv75m" path="res://scenes/dont_touch/polygon_info_ui.tscn" id="15_vfrn5"]
 [ext_resource type="AudioStream" uid="uid://dc3668le8ve8d" path="res://sounds/finish.wav" id="16_dynfe"]
 [ext_resource type="AudioStream" uid="uid://60udgaqv48nf" path="res://sounds/new_polygon_make.wav" id="16_vfrn5"]
+[ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="19_2ulci"]
+[ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="20_kk8bn"]
+[ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="21_mc3m6"]
+[ext_resource type="StyleBox" uid="uid://b3ptycw78k5vp" path="res://themes/button_hover.tres" id="22_a5qmg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_277jj"]
 shader = ExtResource("3_jn645")
@@ -132,6 +136,7 @@ color = Color(0, 0, 1, 1)
 stream = ExtResource("10_katsu")
 volume_db = -24.0
 autoplay = true
+bus = &"sfx"
 
 [node name="PolygonDisplays" type="Node2D" parent="MainPolygons" unique_id=798672328]
 
@@ -196,3 +201,18 @@ environment = SubResource("Environment_vfrn5")
 [node name="LevelFinishSound" type="AudioStreamPlayer2D" parent="." unique_id=281530440]
 stream = ExtResource("16_dynfe")
 volume_db = -6.0
+
+[node name="Button" type="Button" parent="." unique_id=1558081918]
+modulate = Color(1, 1, 1, 0.49803922)
+offset_left = -314.0
+offset_top = -174.0
+offset_right = -260.0
+offset_bottom = -142.0
+theme_override_fonts/font = ExtResource("19_2ulci")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = ExtResource("20_kk8bn")
+theme_override_styles/pressed = ExtResource("21_mc3m6")
+theme_override_styles/hover = ExtResource("22_a5qmg")
+text = "Pause"
+
+[connection signal="pressed" from="Button" to="." method="pause"]

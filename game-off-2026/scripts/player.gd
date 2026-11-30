@@ -90,6 +90,10 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2(0, 0)
 		return
 	
+	if Room.paused:
+		$WalkSound.stream_paused = true
+		return
+	
 	if Input.is_action_just_pressed("revert_jump") and not Room.is_editing and len(saved_jumps) > 0:
 		UiSound.play()
 		VisualTools.start_out_transition(true, _revert_jump)

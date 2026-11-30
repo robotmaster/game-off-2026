@@ -20,6 +20,9 @@ const PITCH_MIN = 0.6
 
 
 func _physics_process(delta: float) -> void:
+	if Room.paused:
+		$MovePolygonSound.stream_paused = true
+	
 	sound_pitch_lerp_timer -= delta
 	if sound_pitch_lerp_timer < 0:
 		sound_pitch_lerp_timer += PITCH_LERP_TIME

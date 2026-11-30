@@ -104,11 +104,13 @@ bus = &"sfx"
 stream = ExtResource("4_g1xe4")
 volume_db = -17.0
 pitch_scale = 1.4
+bus = &"sfx"
 
 [node name="HitWallSound" type="AudioStreamPlayer" parent="." unique_id=1416233016]
 stream = ExtResource("4_g1xe4")
 volume_db = -34.0
 pitch_scale = 1.4
+bus = &"sfx"
 
 [node name="IntersectionAudio" type="AudioStreamPlayer" parent="." unique_id=1803621214]
 stream = ExtResource("5_j3qt4")

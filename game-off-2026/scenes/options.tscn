@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://dvmvi1tpt8xi0"]
+
+[ext_resource type="Script" uid="uid://s1mtohlcbvf2" path="res://scripts/options.gd" id="1_1sggn"]
+[ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="1_kv8mn"]
+[ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="2_1sggn"]
+[ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="3_e6vpq"]
+[ext_resource type="StyleBox" uid="uid://b3ptycw78k5vp" path="res://themes/button_hover.tres" id="4_o7i7e"]
+
+[sub_resource type="GDScript" id="GDScript_uon5e"]
+script/source = "extends CanvasLayer
+
+
+func _ready() -> void:
+	for child in get_children():
+		
+		child.position += get_viewport().get_visible_rect().size / 2
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_85aq5"]
+font = ExtResource("1_kv8mn")
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_apwu6"]
+font = ExtResource("1_kv8mn")
+font_size = 20
+
+[sub_resource type="Gradient" id="Gradient_1sggn"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5528169, 0.9190141)
+colors = PackedColorArray(0.19607843, 0.7607843, 0.47058824, 1, 0.9938318, 0.8576444, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_82ixd"]
+gradient = SubResource("Gradient_1sggn")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_e6vpq"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.5528169, 0.9190141)
+colors = PackedColorArray(0.2752, 0.86, 0.55785334, 1, 0.9938318, 0.8576444, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o7i7e"]
+gradient = SubResource("Gradient_e6vpq")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o7i7e"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uon5e"]
+bg_color = Color(0.19607843, 0.7607843, 0.47058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Options" type="Node2D" unique_id=2128729119]
+script = ExtResource("1_1sggn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2128956092]
+layer = 10000
+script = SubResource("GDScript_uon5e")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=1433834152]
+enabled = false
+zoom = Vector2(3, 3)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1354088434]
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0, 0, 0, 0.59607846)
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=324927076]
+offset_left = -139.0
+offset_top = -152.0
+offset_right = 139.0
+offset_bottom = -102.0
+text = "Sounds"
+label_settings = SubResource("LabelSettings_85aq5")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=585716058]
+offset_left = -150.0
+offset_top = -74.0
+offset_right = 150.0
+offset_bottom = 112.0
+
+[node name="Back" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=253953087]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_kv8mn")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("2_1sggn")
+theme_override_styles/pressed = ExtResource("3_e6vpq")
+theme_override_styles/hover = ExtResource("4_o7i7e")
+text = "Back
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1558862560]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=182382440]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/VBoxContainer/MarginContainer2" unique_id=284734077]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="Master" type="Label" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=499103355]
+layout_mode = 2
+text = "Master "
+label_settings = SubResource("LabelSettings_apwu6")
+
+[node name="MasterSlider" type="HSlider" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=1142322394]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_82ixd")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_o7i7e")
+theme_override_styles/slider = SubResource("StyleBoxFlat_o7i7e")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_uon5e")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_uon5e")
+min_value = -40.0
+max_value = 20.0
+step = 0.0
+value = 6.0
+
+[node name="Sfx" type="Label" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=766657493]
+layout_mode = 2
+text = "Sfx "
+label_settings = SubResource("LabelSettings_apwu6")
+
+[node name="SfxSlider" type="HSlider" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=1908746453]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_82ixd")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_o7i7e")
+theme_override_styles/slider = SubResource("StyleBoxFlat_o7i7e")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_uon5e")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_uon5e")
+min_value = -40.0
+max_value = 20.0
+step = 0.0
+value = 20.0
+
+[node name="Polygon" type="Label" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=103347778]
+layout_mode = 2
+text = "Polygon
+Hum"
+label_settings = SubResource("LabelSettings_apwu6")
+
+[node name="PolygonSlider" type="HSlider" parent="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer" unique_id=1583218986]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_icons/grabber = SubResource("GradientTexture2D_82ixd")
+theme_override_icons/grabber_highlight = SubResource("GradientTexture2D_o7i7e")
+theme_override_styles/slider = SubResource("StyleBoxFlat_o7i7e")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_uon5e")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_uon5e")
+min_value = -40.0
+max_value = 20.0
+step = 0.0
+value = 20.0
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Back" to="." method="back"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer/MasterSlider" to="." method="master_slider_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer/SfxSlider" to="." method="sfx_slider_changed"]
+[connection signal="value_changed" from="CanvasLayer/VBoxContainer/MarginContainer2/GridContainer/PolygonSlider" to="." method="polygon_slider_changed"]

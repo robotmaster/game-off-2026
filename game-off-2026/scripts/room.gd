@@ -9,6 +9,9 @@ signal editing_changed
 @export var color_2_parent : Node2D
 @export var color_3_parent : Node2D
 
+var paused := false
+const PAUSE_SCREEN := preload("res://scenes/pause_screen.tscn")
+
 enum PolygonTransforms {
 	Translate,
 	Rotate,
@@ -29,6 +32,9 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if paused:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("polygon_sfx_internal"), true)
+	
 	_update_allowed_transforms()
 	
 	if Input.is_action_just_pressed("toggle_play") and not VisualTools.transitioning:
@@ -110,3 +116,19 @@ func go_to_next_room() -> void:
 
 func _go_to_next_room() -> void:
 	get_tree().change_scene_to_packed(LevelManager.next_room())
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		pause()
+
+func pause() -> void:
+	if paused:
+		return
+	
+	if VisualTools.transitioning:
+		return
+	
+	UiSound.play()
+	paused = true
+	var new_pause_screen := PAUSE_SCREEN.instantiate()
+	add_child(new_pause_screen)
