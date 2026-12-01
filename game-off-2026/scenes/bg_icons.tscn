@@ -79,6 +79,11 @@ position = Vector2(-147, 60)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(164, 53, 71, 203, 226, 137)
 
+[node name="Polygon2D13" type="Polygon2D" parent="TextureRect/Node2D/Polygon2D13" unique_id=961730984]
+position = Vector2(489, 285)
+color = Color(0, 1, 0, 1)
+polygon = PackedVector2Array(124, 92, 71, 203, 226, 137)
+
 [node name="Polygon2D" type="Polygon2D" parent="TextureRect/Node2D" unique_id=1405909795]
 position = Vector2(-14, -27)
 color = Color(1, 0, 0, 1)
@@ -134,6 +139,12 @@ scale = Vector2(1.0121579, 1.356193)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(-40.507507, 112.07846, 95, 154, 122.510544, 23.595463)
 
+[node name="Polygon2D10" type="Polygon2D" parent="TextureRect/Node2D/Polygon2D10" unique_id=1145220981]
+position = Vector2(-646.1443, -398.17346)
+scale = Vector2(1.0121579, 1.356193)
+color = Color(0, 0, 1, 1)
+polygon = PackedVector2Array(-40.507507, 112.07846, 45.877716, 172.89575, 66.37627, 66.87479)
+
 [node name="Polygon2D11" type="Polygon2D" parent="TextureRect/Node2D" unique_id=855385556]
 position = Vector2(296, 270)
 color = Color(1, 0, 0, 1)
@@ -163,7 +174,17 @@ polygon = PackedVector2Array(53, 53, 84, 109, 120, 56)
 [node name="Polygon2D17" type="Polygon2D" parent="TextureRect/Node2D" unique_id=1327233932]
 position = Vector2(536, -181)
 color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(-83, 204, 225, 278, 169, 59)
+polygon = PackedVector2Array(-83, 204, 168, 264, 70, 116)
+
+[node name="Polygon2D17" type="Polygon2D" parent="TextureRect/Node2D/Polygon2D17" unique_id=169293741]
+position = Vector2(-354, 502)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(27, 259, 168, 264, 69, 80)
+
+[node name="Polygon2D17" type="Polygon2D" parent="TextureRect/Node2D/Polygon2D17/Polygon2D17" unique_id=1581166965]
+position = Vector2(107, -747)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(-4, 356, 119, 260, -103, 237)
 
 [node name="Polygon2D18" type="Polygon2D" parent="TextureRect/Node2D" unique_id=1802517874]
 position = Vector2(186, 126)
@@ -180,3 +201,13 @@ position = Vector2(226.99998, -153)
 scale = Vector2(1.036919, 2.4943905)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(38.57583, 124.67975, 27.003086, 139.11214, 56.899345, 132.69774)
+
+[node name="Polygon2D23" type="Polygon2D" parent="TextureRect/Node2D" unique_id=356248918]
+position = Vector2(-21, -179)
+color = Color(0, 1, 0, 1)
+polygon = PackedVector2Array(62, 32, 84, 156, 239, 69)
+
+[node name="Polygon2D23" type="Polygon2D" parent="TextureRect/Node2D/Polygon2D23" unique_id=971370800]
+position = Vector2(351, -15)
+color = Color(0, 1, 0, 1)
+polygon = PackedVector2Array(108, 42, 84, 156, 239, 69)
