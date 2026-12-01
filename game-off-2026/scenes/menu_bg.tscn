@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dhldlwha5s1le"]
+
+[sub_resource type="GDScript" id="GDScript_cxd5i"]
+script/source = "extends CanvasLayer
+
+
+func _ready() -> void:
+	for child in get_children():
+		
+		child.position += get_viewport().get_visible_rect().size / 2
+"
+
+[node name="MenuBg" type="Node2D" unique_id=88193896]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357149434]
+layer = 10000
+script = SubResource("GDScript_cxd5i")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=1873582784]
+enabled = false
+zoom = Vector2(3, 3)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=883660041]
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0, 0, 0, 1)
+
+[node name="Polygon2D" type="Polygon2D" parent="CanvasLayer/ColorRect" unique_id=1405909795]
+polygon = PackedVector2Array(144, 100, 144, 228, 480, 196)
