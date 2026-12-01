@@ -36,20 +36,20 @@ zoom = Vector2(3, 3)
 [node name="MenuBg" parent="CanvasLayer" unique_id=88193896 instance=ExtResource("2_g3eks")]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1125730454]
-offset_left = -311.0
-offset_top = -148.0
-offset_right = -33.0
-offset_bottom = 5.0
-text = "Poly
-Cross"
+offset_left = -174.0
+offset_top = -154.0
+offset_right = 177.0
+offset_bottom = -1.0
+text = "PolyCross"
 label_settings = SubResource("LabelSettings_i6lef")
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=73708709]
-offset_left = -20.0
-offset_top = -136.0
-offset_right = 262.0
-offset_bottom = 122.0
+offset_left = -233.0
+offset_top = -44.0
+offset_right = 236.0
+offset_bottom = 136.0
+theme_override_constants/separation = 12
 
 [node name="Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=513548883]
 layout_mode = 2
@@ -61,8 +61,14 @@ theme_override_styles/pressed = ExtResource("3_g3eks")
 theme_override_styles/hover = ExtResource("4_v86rl")
 text = "Play"
 
-[node name="Options" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1299759884]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=86413332]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="Options" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1299759884]
+layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("1_mhnvy")
 theme_override_font_sizes/font_size = 30
@@ -70,6 +76,17 @@ theme_override_styles/normal = ExtResource("2_4ytvr")
 theme_override_styles/pressed = ExtResource("3_g3eks")
 theme_override_styles/hover = ExtResource("4_v86rl")
 text = "Options"
+
+[node name="Clear" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1897686028]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_mhnvy")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("2_4ytvr")
+theme_override_styles/pressed = ExtResource("3_g3eks")
+theme_override_styles/hover = ExtResource("4_v86rl")
+text = "Clear Save"
 
 [node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1599094198]
 layout_mode = 2
@@ -81,17 +98,7 @@ theme_override_styles/pressed = ExtResource("3_g3eks")
 theme_override_styles/hover = ExtResource("4_v86rl")
 text = "Credits"
 
-[node name="Clear" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1897686028]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_fonts/font = ExtResource("1_mhnvy")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = ExtResource("2_4ytvr")
-theme_override_styles/pressed = ExtResource("3_g3eks")
-theme_override_styles/hover = ExtResource("4_v86rl")
-text = "Clear Save"
-
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="." method="on_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Options" to="." method="on_option_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/HBoxContainer/Options" to="." method="on_option_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/HBoxContainer/Clear" to="." method="clear_save"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Credits" to="." method="open_credits"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Clear" to="." method="clear_save"]
