@@ -1,15 +1,5 @@
 [gd_scene format=3 uid="uid://dhldlwha5s1le"]
 
-[sub_resource type="GDScript" id="GDScript_cxd5i"]
-script/source = "extends CanvasLayer
-
-
-func _ready() -> void:
-	for child in get_children():
-		
-		child.position += get_viewport().get_visible_rect().size / 2
-"
-
 [sub_resource type="Gradient" id="Gradient_cxd5i"]
 offsets = PackedFloat32Array(0.009036144, 1)
 colors = PackedColorArray(1, 1, 1, 0.13333334, 1, 1, 1, 1)
@@ -22,148 +12,163 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(-0.4, 0.5)
 
+[sub_resource type="GDScript" id="GDScript_lod4x"]
+script/source = "extends TextureRect
+
+@export var RED_COLOR = Color(1, 0, 0, 1)
+@export var GREEN_COLOR = Color(0, 1, 0, 1)
+@export var BLUE_COLOR = Color(0, 0, 1, 1)
+
+
+func _ready() -> void:
+	for child in get_children():
+		if child.color.r > 0.5:
+			child.color = RED_COLOR
+		if child.color.g > 0.5:
+			child.color = GREEN_COLOR
+		if child.color.b > 0.5:
+			child.color = BLUE_COLOR
+"
+
 [node name="MenuBg" type="Node2D" unique_id=88193896]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1357149434]
-layer = 5
-script = SubResource("GDScript_cxd5i")
-
-[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=1873582784]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1873582784]
 enabled = false
 zoom = Vector2(3, 3)
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=883660041]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=883660041]
 offset_left = -320.0
 offset_top = -180.0
 offset_right = 320.0
 offset_bottom = 180.0
 color = Color(0, 0, 0, 1)
 
-[node name="CanvasModulate" type="CanvasModulate" parent="CanvasLayer" unique_id=2052563400]
-color = Color(0.4857039, 0.4857034, 0.4857036, 1)
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=926077008]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=926077008]
 clip_children = 1
 offset_left = -320.0
 offset_top = -180.0
 offset_right = 320.0
 offset_bottom = 180.0
 texture = SubResource("GradientTexture2D_apwu6")
+script = SubResource("GDScript_lod4x")
+RED_COLOR = Color(0.44705883, 0, 0, 1)
+GREEN_COLOR = Color(0, 0.3764706, 0, 1)
+BLUE_COLOR = Color(0, 0, 0.65882355, 1)
 
-[node name="Polygon2D13" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1541362590]
+[node name="Polygon2D22" type="Polygon2D" parent="TextureRect" unique_id=2132896023]
+position = Vector2(284, 81)
+color = Color(1, 0, 0, 1)
+polygon = PackedVector2Array(31, 70, 53, 101, 73, 59)
+
+[node name="Polygon2D20" type="Polygon2D" parent="TextureRect" unique_id=1366643565]
+position = Vector2(31.987549, 310.95642)
+scale = Vector2(1.0121579, 1.356193)
+color = Color(0, 0, 1, 1)
+polygon = PackedVector2Array(9, 75, 95, 154, 122.31326, 87.02173)
+
+[node name="Polygon2D13" type="Polygon2D" parent="TextureRect" unique_id=1541362590]
 position = Vector2(-147, 60)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(164, 53, 71, 203, 226, 137)
 
-[node name="Polygon2D" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1405909795]
+[node name="Polygon2D" type="Polygon2D" parent="TextureRect" unique_id=1405909795]
 position = Vector2(-14, -27)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(36, 27, 84, 156, 190, 41)
 
-[node name="Polygon2D2" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1635658959]
+[node name="Polygon2D2" type="Polygon2D" parent="TextureRect" unique_id=1635658959]
 position = Vector2(409, 188)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(62, 32, 84, 156, 238, 27)
 
-[node name="Polygon2D3" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1330900591]
+[node name="Polygon2D3" type="Polygon2D" parent="TextureRect" unique_id=1330900591]
 position = Vector2(15.945455, 143.65823)
 scale = Vector2(1.0060606, 1.164557)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(9, 75, 95, 154, 122.31326, 87.02173)
 
-[node name="Polygon2D3" type="Polygon2D" parent="CanvasLayer/TextureRect/Polygon2D3" unique_id=1366643565]
-position = Vector2(15.945455, 143.65823)
-scale = Vector2(1.0060606, 1.164557)
-color = Color(0, 0, 1, 1)
-polygon = PackedVector2Array(9, 75, 95, 154, 122.31326, 87.02173)
-
-[node name="Polygon2D4" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=359907800]
+[node name="Polygon2D4" type="Polygon2D" parent="TextureRect" unique_id=359907800]
 position = Vector2(244, 1)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(46, 39, 85, 113, 154, 63)
 
-[node name="Polygon2D5" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=220313075]
+[node name="Polygon2D5" type="Polygon2D" parent="TextureRect" unique_id=220313075]
 position = Vector2(106, 190)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(110, 63, 84, 156, 202, 115)
 
-[node name="Polygon2D6" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=802146307]
+[node name="Polygon2D6" type="Polygon2D" parent="TextureRect" unique_id=802146307]
 position = Vector2(449.0001, -28.000046)
 scale = Vector2(1.0121579, 1.356193)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(9, 75, 95, 154, 159.09036, 88.73912)
 
-[node name="Polygon2D7" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=146342738]
+[node name="Polygon2D7" type="Polygon2D" parent="TextureRect" unique_id=146342738]
 position = Vector2(136, -154.00002)
 scale = Vector2(1.0121579, 1.356193)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(9, 75, 95, 154, 208.4655, 88.48299)
 
-[node name="Polygon2D8" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1398419172]
+[node name="Polygon2D8" type="Polygon2D" parent="TextureRect" unique_id=1398419172]
 position = Vector2(145, 41)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(119, 39, 108, 104, 164, 74)
 
-[node name="Polygon2D9" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=202576155]
+[node name="Polygon2D9" type="Polygon2D" parent="TextureRect" unique_id=202576155]
 position = Vector2(311.00003, 62.999954)
 scale = Vector2(1.0121579, 1.356193)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(52.363346, 103.967545, 95, 154, 98.79878, 87.74567)
 
-[node name="Polygon2D10" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=379214782]
+[node name="Polygon2D10" type="Polygon2D" parent="TextureRect" unique_id=379214782]
 position = Vector2(571, 235)
 scale = Vector2(1.0121579, 1.356193)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(-40.507507, 112.07846, 95, 154, 122.510544, 23.595463)
 
-[node name="Polygon2D11" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=855385556]
+[node name="Polygon2D11" type="Polygon2D" parent="TextureRect" unique_id=855385556]
 position = Vector2(296, 270)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(36, 27, 54, 230, 169, 59)
 
-[node name="Polygon2D12" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1134489656]
+[node name="Polygon2D12" type="Polygon2D" parent="TextureRect" unique_id=1134489656]
 position = Vector2(82, 115)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(26, 46, 79, 119, 112, 25)
 
-[node name="Polygon2D14" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=124532197]
+[node name="Polygon2D14" type="Polygon2D" parent="TextureRect" unique_id=124532197]
 position = Vector2(145.00002, 23)
 scale = Vector2(1.0182922, 1.579364)
 color = Color(0, 0, 1, 1)
 polygon = PackedVector2Array(55.976067, 104.472435, 28.479012, 151.9599, 95.257484, 132.33174)
 
-[node name="Polygon2D14" type="Polygon2D" parent="CanvasLayer/TextureRect/Polygon2D14" unique_id=612523543]
-position = Vector2(80.526955, -111.437256)
-scale = Vector2(1.0182922, 1.579364)
-color = Color(0, 0, 1, 1)
-polygon = PackedVector2Array(38.57583, 124.67975, 27.003086, 139.11214, 56.899345, 132.69774)
-
-[node name="Polygon2D15" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=2113335765]
+[node name="Polygon2D15" type="Polygon2D" parent="TextureRect" unique_id=2113335765]
 position = Vector2(293, 30)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(72, 75, 74, 138, 153, 70)
 
-[node name="Polygon2D16" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=898388146]
+[node name="Polygon2D16" type="Polygon2D" parent="TextureRect" unique_id=898388146]
 position = Vector2(234, 188)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(53, 53, 84, 109, 120, 56)
 
-[node name="Polygon2D16" type="Polygon2D" parent="CanvasLayer/TextureRect/Polygon2D16" unique_id=2132896023]
-position = Vector2(50, -107)
-color = Color(1, 0, 0, 1)
-polygon = PackedVector2Array(31, 70, 53, 101, 73, 59)
-
-[node name="Polygon2D17" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1327233932]
+[node name="Polygon2D17" type="Polygon2D" parent="TextureRect" unique_id=1327233932]
 position = Vector2(536, -181)
 color = Color(1, 0, 0, 1)
 polygon = PackedVector2Array(-83, 204, 225, 278, 169, 59)
 
-[node name="Polygon2D18" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1802517874]
+[node name="Polygon2D18" type="Polygon2D" parent="TextureRect" unique_id=1802517874]
 position = Vector2(186, 126)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(83, 85, 92, 107, 123, 92)
 
-[node name="Polygon2D19" type="Polygon2D" parent="CanvasLayer/TextureRect" unique_id=1520302904]
+[node name="Polygon2D19" type="Polygon2D" parent="TextureRect" unique_id=1520302904]
 position = Vector2(-185, 279)
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(217, -4, 84, 156, 300, 116)
+
+[node name="Polygon2D21" type="Polygon2D" parent="TextureRect" unique_id=612523543]
+position = Vector2(226.99998, -153)
+scale = Vector2(1.036919, 2.4943905)
+color = Color(0, 0, 1, 1)
+polygon = PackedVector2Array(38.57583, 124.67975, 27.003086, 139.11214, 56.899345, 132.69774)

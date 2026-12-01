@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://doxjcwpx8p0ia"]
 
 [ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="1_3shnc"]
+[ext_resource type="PackedScene" uid="uid://dhldlwha5s1le" path="res://scenes/menu_bg.tscn" id="1_r77uv"]
 [ext_resource type="Script" uid="uid://btpx0sndmpv2l" path="res://scripts/level_select_button.gd" id="2_p0wlc"]
 [ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="3_2epne"]
 [ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="4_chg43"]
@@ -42,6 +43,8 @@ func to_home() -> void:
 "
 
 [node name="LevelSelect" type="Node2D" unique_id=239560053]
+
+[node name="MenuBg" parent="." unique_id=88193896 instance=ExtResource("1_r77uv")]
 
 [node name="Button2" type="Button" parent="." unique_id=1531692446]
 custom_minimum_size = Vector2(50, 50)

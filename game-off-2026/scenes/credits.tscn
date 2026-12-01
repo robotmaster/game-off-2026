@@ -3,6 +3,7 @@
 [ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="1_2fbfq"]
 [ext_resource type="Script" uid="uid://dsobjrkkkxk3v" path="res://scripts/credits.gd" id="1_8gwij"]
 [ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="2_8gwij"]
+[ext_resource type="PackedScene" uid="uid://dhldlwha5s1le" path="res://scenes/menu_bg.tscn" id="2_mah5v"]
 [ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="3_mah5v"]
 [ext_resource type="StyleBox" uid="uid://b3ptycw78k5vp" path="res://themes/button_hover.tres" id="4_kyhnv"]
 
@@ -44,12 +45,7 @@ script = SubResource("GDScript_ooihk")
 enabled = false
 zoom = Vector2(3, 3)
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2027577854]
-offset_left = -320.0
-offset_top = -180.0
-offset_right = 320.0
-offset_bottom = 180.0
-color = Color(0, 0, 0, 1)
+[node name="MenuBg" parent="CanvasLayer" unique_id=88193896 instance=ExtResource("2_mah5v")]
 
 [node name="Button2" type="Button" parent="CanvasLayer" unique_id=1534627111]
 custom_minimum_size = Vector2(50, 50)
