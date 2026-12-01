@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3ln1qh63jjon" path="res://scripts/menu.gd" id="1_4ytvr"]
 [ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="1_mhnvy"]
 [ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="2_4ytvr"]
+[ext_resource type="PackedScene" uid="uid://dhldlwha5s1le" path="res://scenes/menu_bg.tscn" id="2_g3eks"]
 [ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="3_g3eks"]
 [ext_resource type="StyleBox" uid="uid://b3ptycw78k5vp" path="res://themes/button_hover.tres" id="4_v86rl"]
 
@@ -32,12 +33,7 @@ script = SubResource("GDScript_13sgg")
 enabled = false
 zoom = Vector2(3, 3)
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2020263923]
-offset_left = -320.0
-offset_top = -180.0
-offset_right = 320.0
-offset_bottom = 180.0
-color = Color(0, 0, 0, 0.59607846)
+[node name="MenuBg" parent="CanvasLayer" unique_id=88193896 instance=ExtResource("2_g3eks")]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1125730454]
 offset_left = -311.0
