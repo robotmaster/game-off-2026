@@ -1,6 +1,7 @@
 extends Node
 
 const LEVEL_START_SCENE = preload("res://scenes/level_start.tscn")
+const LEVEL_SELECT_SCENE = preload("res://scenes/level_select.tscn")
 
 var room_number := 0
 
@@ -57,7 +58,7 @@ func get_room() -> String:
 func next_room() -> PackedScene:
 	room_number += 1
 	if room_number >= len(rooms):
-		return LEVEL_START_SCENE
+		return LEVEL_SELECT_SCENE
 	return LEVEL_START_SCENE
 
 func _process(_delta: float) -> void:

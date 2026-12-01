@@ -18,6 +18,10 @@ func _ready() -> void:
 	var polygon_volume : float = get_saved_value("volume_polygon", 0)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("polygon_sfx"), polygon_volume)
 
+func delete_data() -> void:
+	DirAccess.remove_absolute(file_path)
+	_ready()
+
 func get_saved_value(key: String, default: Variant) -> Variant:
 	var is_ok := file.load(file_path) == OK
 	

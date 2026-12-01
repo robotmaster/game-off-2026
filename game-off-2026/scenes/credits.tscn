@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dpu7l5wf2b1u6"]
+
+[ext_resource type="FontFile" uid="uid://c18pqewn23vbu" path="res://fonts/Gontserrat-Bold.ttf" id="1_2fbfq"]
+[ext_resource type="Script" uid="uid://dsobjrkkkxk3v" path="res://scripts/credits.gd" id="1_8gwij"]
+[ext_resource type="StyleBox" uid="uid://pvt5vx67dbmo" path="res://themes/button_regular.tres" id="2_8gwij"]
+[ext_resource type="StyleBox" uid="uid://wvtvlt68nmo0" path="res://themes/button_pressed.tres" id="3_mah5v"]
+[ext_resource type="StyleBox" uid="uid://b3ptycw78k5vp" path="res://themes/button_hover.tres" id="4_kyhnv"]
+
+[sub_resource type="GDScript" id="GDScript_ooihk"]
+script/source = "extends CanvasLayer
+
+
+func _ready() -> void:
+	for child in get_children():
+		
+		child.position += get_viewport().get_visible_rect().size / 2
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_ih6pn"]
+font = ExtResource("1_2fbfq")
+font_size = 50
+
+[sub_resource type="GDScript" id="GDScript_7lgdl"]
+script/source = "extends Camera2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	zoom = Vector2(1, 1)
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_c6kru"]
+font = ExtResource("1_2fbfq")
+font_size = 10
+
+[node name="Credits" type="Node2D" unique_id=1512707571]
+script = ExtResource("1_8gwij")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=774516271]
+layer = 10000
+script = SubResource("GDScript_ooihk")
+
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer" unique_id=926899381]
+enabled = false
+zoom = Vector2(3, 3)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2027577854]
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+color = Color(0, 0, 0, 1)
+
+[node name="Button2" type="Button" parent="CanvasLayer" unique_id=1534627111]
+custom_minimum_size = Vector2(50, 50)
+offset_left = -295.0
+offset_top = -151.0
+offset_right = -212.0
+offset_bottom = -101.0
+theme_override_fonts/font = ExtResource("1_2fbfq")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("2_8gwij")
+theme_override_styles/pressed = ExtResource("3_mah5v")
+theme_override_styles/hover = ExtResource("4_kyhnv")
+text = "Back"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2111241567]
+offset_left = -320.0
+offset_top = -139.0
+offset_right = 320.0
+offset_bottom = -77.0
+text = "Credits"
+label_settings = SubResource("LabelSettings_ih6pn")
+horizontal_alignment = 1
+
+[node name="Camera2D2" type="Camera2D" parent="CanvasLayer" unique_id=819979937]
+zoom = Vector2(3, 3)
+script = SubResource("GDScript_7lgdl")
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=1722466854]
+offset_left = -297.0
+offset_top = -41.0
+offset_right = 298.0
+offset_bottom = 220.0
+text = "Fonts:
+Ari-W9500 by Catterio Sylt https://www.dafont.com/bitmap.php?page=2
+Gontserrat by Gabriel Classon https://www.dafont.com/theme.php?cat=501&page=2
+
+Sounds:
+Walk Sound Efect by u_3x9ga8wevj: https://pixabay.com/sound-effects/search/walk/
+Dreamy Cinematic Riser by Black_Kumizhi: https://pixabay.com/sound-effects/search/riser/
+Ding by freesound_community: https://pixabay.com/sound-effects/search/ding/
+Oboe Harmony 5 by freesound_community: https://pixabay.com/sound-effects/search/harmony/
+UI Radio Select by SoundShelfStudio: https://pixabay.com/sound-effects/search/select/
+"
+label_settings = SubResource("LabelSettings_c6kru")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="back"]

@@ -96,3 +96,5 @@ text = "Clear Save"
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="." method="on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Options" to="." method="on_option_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Credits" to="." method="open_credits"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Clear" to="." method="clear_save"]

@@ -34,12 +34,27 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed(\"pause\"):
-		UiSound.play(
-		)
-		get_tree().change_scene_to_file(\"res://scenes/menu.tscn\")
+		to_home()
+
+func to_home() -> void:
+	UiSound.play()
+	get_tree().change_scene_to_file(\"res://scenes/menu.tscn\")
 "
 
 [node name="LevelSelect" type="Node2D" unique_id=239560053]
+
+[node name="Button2" type="Button" parent="." unique_id=1531692446]
+custom_minimum_size = Vector2(50, 50)
+offset_left = -295.0
+offset_top = -151.0
+offset_right = -212.0
+offset_bottom = -101.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_2epne")
+theme_override_styles/pressed = ExtResource("4_chg43")
+theme_override_styles/hover = ExtResource("4_rif6e")
+text = "Back"
 
 [node name="Label" type="Label" parent="." unique_id=1151087838]
 offset_left = -320.0
@@ -87,4 +102,5 @@ theme_override_styles/pressed = ExtResource("4_chg43")
 theme_override_styles/hover = ExtResource("4_rif6e")
 text = "1"
 
+[connection signal="pressed" from="Button2" to="CenterContainer/GridContainer" method="to_home"]
 [connection signal="pressed" from="ModelMargin/Button" to="ModelMargin" method="_on_button_pressed"]

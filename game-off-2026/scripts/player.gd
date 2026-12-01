@@ -91,8 +91,11 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if Room.paused:
+		$IntersectionAudio.stream_paused = true
 		$WalkSound.stream_paused = true
 		return
+	else:
+		$IntersectionAudio.stream_paused = false
 	
 	if Input.is_action_just_pressed("revert_jump") and not Room.is_editing and len(saved_jumps) > 0:
 		UiSound.play()

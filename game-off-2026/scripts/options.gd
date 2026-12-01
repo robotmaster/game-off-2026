@@ -1,5 +1,8 @@
 extends Node2D
 
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("pause"):
+		back()
 
 func _ready() -> void:
 	%MasterSlider.value = AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Master"))

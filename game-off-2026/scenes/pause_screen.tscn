@@ -61,15 +61,6 @@ theme_override_styles/pressed = ExtResource("4_o31j6")
 theme_override_styles/hover = ExtResource("5_213y4")
 text = "Unpause"
 
-[node name="LevelSelect" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=545066026]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("2_duq8p")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = ExtResource("3_k26m1")
-theme_override_styles/pressed = ExtResource("4_o31j6")
-theme_override_styles/hover = ExtResource("5_213y4")
-text = "Level Select"
-
 [node name="Options" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1860771757]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_duq8p")
@@ -78,6 +69,15 @@ theme_override_styles/normal = ExtResource("3_k26m1")
 theme_override_styles/pressed = ExtResource("4_o31j6")
 theme_override_styles/hover = ExtResource("5_213y4")
 text = "Options"
+
+[node name="LevelSelect" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=545066026]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_duq8p")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_k26m1")
+theme_override_styles/pressed = ExtResource("4_o31j6")
+theme_override_styles/hover = ExtResource("5_213y4")
+text = "Level Select"
 
 [node name="MainMenu" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=707843995]
 layout_mode = 2
@@ -90,6 +90,6 @@ text = "Main Menu
 "
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Unpause" to="." method="unpause"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/LevelSelect" to="." method="go_to_level_select"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Options" to="." method="go_to_options"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/LevelSelect" to="." method="go_to_level_select"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/MainMenu" to="." method="go_to_main_menu"]
