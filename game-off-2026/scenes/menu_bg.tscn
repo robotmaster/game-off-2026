@@ -1,5 +1,14 @@
 [gd_scene format=3 uid="uid://dhldlwha5s1le"]
 
+[sub_resource type="GDScript" id="GDScript_c1gna"]
+script/source = "extends Camera2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	zoom=Vector2(1, 1)
+"
+
 [sub_resource type="Gradient" id="Gradient_cxd5i"]
 offsets = PackedFloat32Array(0.009036144, 1)
 colors = PackedColorArray(1, 1, 1, 0.13333334, 1, 1, 1, 1)
@@ -15,19 +24,18 @@ fill_to = Vector2(-0.4, 0.5)
 [sub_resource type="GDScript" id="GDScript_lod4x"]
 script/source = "extends TextureRect
 
-@export var RED_COLOR = Color(1, 0, 0, 1)
-@export var GREEN_COLOR = Color(0, 1, 0, 1)
-@export var BLUE_COLOR = Color(0, 0, 1, 1)
+@export var COLOR = Color(1, 1, 1, 1)
 
+@export var color_mult := 1.0
 
 func _ready() -> void:
 	for child in get_children():
 		if child.color.r > 0.5:
-			child.color = RED_COLOR
+			child.color.r = COLOR.r * color_mult
 		if child.color.g > 0.5:
-			child.color = GREEN_COLOR
+			child.color.g = COLOR.g * color_mult
 		if child.color.b > 0.5:
-			child.color = BLUE_COLOR
+			child.color.b = COLOR.b * color_mult
 "
 
 [node name="MenuBg" type="Node2D" unique_id=88193896]
@@ -35,6 +43,7 @@ func _ready() -> void:
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1873582784]
 enabled = false
 zoom = Vector2(3, 3)
+script = SubResource("GDScript_c1gna")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=883660041]
 offset_left = -320.0
@@ -51,9 +60,8 @@ offset_right = 320.0
 offset_bottom = 180.0
 texture = SubResource("GradientTexture2D_apwu6")
 script = SubResource("GDScript_lod4x")
-RED_COLOR = Color(0.44705883, 0, 0, 1)
-GREEN_COLOR = Color(0, 0.3764706, 0, 1)
-BLUE_COLOR = Color(0, 0, 0.65882355, 1)
+COLOR = Color(0.8117647, 0.7647059, 0.94509804, 1)
+color_mult = 0.5
 
 [node name="Polygon2D22" type="Polygon2D" parent="TextureRect" unique_id=2132896023]
 position = Vector2(284, 81)

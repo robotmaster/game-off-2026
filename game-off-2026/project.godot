@@ -10,10 +10,13 @@ config_version=5
 
 [application]
 
-config/name="game_off_2026"
+config/name="PolyCross"
 run/main_scene="uid://bkym7do380g70"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/use_filter=false
+boot_splash/image="uid://7kjdclun7ouk"
+config/icon="uid://c82aa8fkidav7"
+boot_splash/minimum_display_time=500
 
 [audio]
 
@@ -39,6 +42,10 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="viewport"
 window/stretch/scale=3.0
+
+[editor]
+
+movie_writer/movie_file="/Users/zhiyingsun/Documents/GitHub/game_off_2026/game-off-2026/movie_output/.png"
 
 [importer_defaults]
 
@@ -127,4 +134,5 @@ pause={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
