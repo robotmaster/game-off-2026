@@ -45,7 +45,8 @@ func _physics_process(delta: float) -> void:
 	if should_stop_move_sound:
 		$MovePolygonSound.stream_paused = true
 	else:
-		$MovePolygonSound.stream_paused = false
+		if $MovePolygonSound.stream_paused:
+			$MovePolygonSound.stream_paused = false
 
 func _process(delta: float) -> void:
 	time += delta

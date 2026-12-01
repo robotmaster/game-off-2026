@@ -53,6 +53,10 @@ var last_velocity : Vector2
 var last_on_floor := true
 var last_on_ceiling := true
 
+func _ready() -> void:
+	$WalkSound.stream_paused = true
+	$WalkSound.play()
+
 func _revert_jump() -> void:
 	var saved_info : Dictionary = saved_jumps.pop_back()
 	%JumpBoostingTimer.stop()
@@ -91,11 +95,13 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	if Room.paused:
-		$IntersectionAudio.stream_paused = true
+		if not $IntersectionAudio.stream_paused:
+			$IntersectionAudio.stream_paused = true
 		$WalkSound.stream_paused = true
 		return
 	else:
-		$IntersectionAudio.stream_paused = false
+		if $IntersectionAudio.stream_paused:
+			$IntersectionAudio.stream_paused = false
 	
 	if Input.is_action_just_pressed("revert_jump") and not Room.is_editing and len(saved_jumps) > 0:
 		UiSound.play()
