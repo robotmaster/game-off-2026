@@ -98,6 +98,7 @@ texture_scale = 5.0
 [node name="WalkSound" type="AudioStreamPlayer" parent="." unique_id=1209561837]
 stream = ExtResource("3_ddb26")
 volume_db = -21.0
+autoplay = true
 bus = &"sfx"
 
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=882791384]

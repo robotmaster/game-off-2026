@@ -210,11 +210,13 @@ func _physics_process(delta: float) -> void:
 	velocity.x = saved.x
 	
 	if is_on_floor() and abs(velocity.x) > 0:
-		$WalkSound.stream_paused = false
-		if not $WalkSound.playing:
-			$WalkSound.play()
+		if $WalkSound.stream_paused:
+			$WalkSound.stream_paused = false
+		#if not $WalkSound.playing:
+			#$WalkSound.play()
 	else:
-		$WalkSound.stream_paused = true
+		if not $WalkSound.stream_paused:
+			$WalkSound.stream_paused = true
 	
 	if is_locked:
 		locked_flash_timer += delta
